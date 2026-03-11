@@ -1,0 +1,72 @@
+<h1>Turmas</h1>
+
+<button (click)="novo()">Adicionar Turma</button>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Nome</th>
+<th>Série</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let turma of turmas">
+
+<td>{{ turma.id }}</td>
+
+<td>{{ turma.nome }}</td>
+
+<td>{{ turma.serieId }}</td>
+
+<td>
+
+<button (click)="editar(turma)">Editar</button>
+
+<button (click)="excluir(turma.id)">Excluir</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div *ngIf="turmaSelecionada">
+
+<h3>Editar Turma</h3>
+
+<input [(ngModel)]="turmaSelecionada.nome" placeholder="Nome">
+
+<select [(ngModel)]="turmaSelecionada.serieId">
+
+<option *ngFor="let s of series" [value]="s.id">
+
+{{ s.nome }}
+
+</option>
+
+</select>
+
+<button (click)="salvar()">Salvar</button>
+
+</div>
+
+<div style="margin-top:30px">
+
+<button routerLink="/series">⬅ Voltar</button>
+
+<button routerLink="/alunos">
+Avançar ➜
+</button>
+
+</div>

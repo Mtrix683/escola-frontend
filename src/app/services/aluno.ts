@@ -25,4 +25,12 @@ export class AlunoService {
     return this.http.put(`${this.apiUrl}/${aluno.id}`, aluno);
   }
 
+  excluirAluno(id: number) {
+  return this.http.delete(`${this.apiUrl}/${id}`);
+}
+
+criarAluno(aluno: Aluno) {
+  return this.http.post(this.apiUrl, aluno);
+}
+
 }

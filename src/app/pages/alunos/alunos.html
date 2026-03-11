@@ -1,19 +1,48 @@
 <h1>Lista de Alunos</h1>
 
-<table>
+<button (click)="novo()">Adicionar Aluno</button>
 
+<table>
   <thead>
     <tr>
       <th>Nome</th>
       <th>Email</th>
+      <th>Ações</th>
     </tr>
   </thead>
 
-  <tbody>
-    <tr *ngFor="let aluno of alunos">
-      <td>{{ aluno.nome }}</td>
-      <td>{{ aluno.email }}</td>
-    </tr>
-  </tbody>
+ <tbody>
+  <tr *ngFor="let aluno of alunos">
+    <td>{{ aluno.nome }}</td>
+    <td>{{ aluno.email }}</td>
 
+    <td>
+      <button (click)="editar(aluno)">Editar</button>
+      <button (click)="excluir(aluno.id)">Excluir</button>
+    </td>
+
+  </tr>
+</tbody>
 </table>
+
+<div *ngIf="alunoSelecionado">
+
+<h3>Editar aluno</h3>
+
+<input [(ngModel)]="alunoSelecionado.nome" placeholder="Nome">
+
+<input [(ngModel)]="alunoSelecionado.email" placeholder="Email">
+
+<button (click)="salvar()">Salvar</button>
+
+</div>
+
+<div style="margin-top:30px">
+
+<button routerLink="/turmas">⬅ Voltar</button>
+
+<button routerLink="/segmentos" class="btn">
+Iniciar Matrícula →
+</button>
+
+</div>

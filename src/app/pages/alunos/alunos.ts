@@ -18,14 +18,21 @@ export class AlunosComponent implements OnInit {
   constructor(private alunoService: AlunoService) {}
 
   ngOnInit(): void {
+    this.carregar();
+  }
 
-    console.log("Chamando API...");
-
+  carregar() {
     this.alunoService.getAlunos().subscribe(data => {
-      console.log("DADOS DA API:", data);
       this.alunos = data;
     });
+  }
 
+  novo() {
+    this.alunoSelecionado = {
+      id: 0,
+      nome: '',
+      email: ''
+    };
   }
 
   editar(aluno: Aluno) {
@@ -36,12 +43,38 @@ export class AlunosComponent implements OnInit {
 
     if (!this.alunoSelecionado) return;
 
-    this.alunoService.atualizarAluno(this.alunoSelecionado)
+    // NOVO
+    if (this.alunoSelecionado.id === 0) {
+
+      this.alunoService.criarAluno(this.alunoSelecionado)
+        .subscribe(() => {
+          this.carregar();
+          this.alunoSelecionado = undefined;
+        });
+
+    }
+
+    // EDITAR
+    else {
+
+      this.alunoService.atualizarAluno(this.alunoSelecionado)
+        .subscribe(() => {
+          this.carregar();
+          this.alunoSelecionado = undefined;
+        });
+
+    }
+
+  }
+
+  excluir(id: number) {
+
+    if (!confirm("Deseja excluir este aluno?"))
+      return;
+
+    this.alunoService.excluirAluno(id)
       .subscribe(() => {
-
-        this.ngOnInit();
-        this.alunoSelecionado = undefined;
-
+        this.carregar();
       });
 
   }

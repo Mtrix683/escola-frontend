@@ -1,0 +1,49 @@
+<h1>Matrículas</h1>
+
+<button (click)="novo()">Nova Matrícula</button>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Aluno</th>
+<th>Turma</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let m of matriculas">
+
+<td>{{m.id}}</td>
+<td>{{m.alunoId}}</td>
+<td>{{m.turmaId}}</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div *ngIf="matriculaSelecionada">
+
+<select [(ngModel)]="matriculaSelecionada.alunoId">
+
+<option *ngFor="let a of alunos" [value]="a.id">
+{{a.nome}}
+</option>
+
+</select>
+
+<select [(ngModel)]="matriculaSelecionada.turmaId">
+
+<option *ngFor="let t of turmas" [value]="t.id">
+{{t.nome}}
+</option>
+
+</select>
+
+<button (click)="salvar()">Salvar</button>
+
+</div>

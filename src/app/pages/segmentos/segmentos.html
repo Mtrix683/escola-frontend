@@ -1,0 +1,45 @@
+<h1>Segmentos</h1>
+
+<button (click)="novo()">Adicionar Segmento</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let segmento of segmentos">
+      <td>{{ segmento.id }}</td>
+      <td>{{ segmento.nome }}</td>
+
+      <td>
+        <button (click)="editar(segmento)">Editar</button>
+        <button (click)="excluir(segmento.id)">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="segmentoSelecionado">
+
+  <h3>Editar Segmento</h3>
+
+  <input [(ngModel)]="segmentoSelecionado.nome" placeholder="Nome">
+
+  <button (click)="salvar()" class="btn">Salvar</button>
+
+</div>
+
+<div style="margin-top:30px">
+
+<button routerLink="/">⬅ Voltar</button>
+
+<button routerLink="/series">
+Avançar ➜
+</button>
+
+</div>
