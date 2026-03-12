@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TurmaService, Turma } from '../../services/turma';
 import { SerieService, Serie } from '../../services/serie';
+import { RouterModule } from '@angular/router';
 
 @Component({
-selector: 'app-turmas',
-standalone: true,
-imports: [CommonModule, FormsModule],
-templateUrl: './turmas.html',
-styleUrls: ['./turmas.css']
+  selector: 'app-turmas',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: './turmas.html',
+  styleUrls: ['./turmas.css']
 })
 export class TurmasComponent implements OnInit {
 

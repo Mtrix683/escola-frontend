@@ -1,0 +1,16 @@
+.menu{
+display:flex;
+flex-direction:column;
+gap:15px;
+width:200px;
+margin-top:20px;
+}
+
+button{
+padding:12px;
+background:#1976d2;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}

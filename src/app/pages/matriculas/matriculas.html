@@ -9,6 +9,8 @@
 <th>ID</th>
 <th>Aluno</th>
 <th>Turma</th>
+<th>Série</th>
+<th>Segmento</th>
 </tr>
 </thead>
 
@@ -17,8 +19,22 @@
 <tr *ngFor="let m of matriculas">
 
 <td>{{m.id}}</td>
-<td>{{m.alunoId}}</td>
-<td>{{m.turmaId}}</td>
+
+<td>
+{{ alunos.find(a => a.id === m.alunoId)?.nome }}
+</td>
+
+<td>
+{{ turmas.find(t => t.id === m.turmaId)?.nome }}
+</td>
+
+<td>
+{{ series.find(s => s.id === turmas.find(t => t.id === m.turmaId)?.serieId)?.nome }}
+</td>
+
+<td>
+<button (click)="excluir(m.id)">Excluir</button>
+</td>
 
 </tr>
 

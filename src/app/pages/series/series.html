@@ -3,31 +3,34 @@
 <button (click)="novo()">Adicionar Série</button>
 
 <table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Nome</th>
-      <th>Segmento</th>
-      <th>Ações</th>
-    </tr>
-  </thead>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Segmento</th>
+<th>Ações</th>
+</tr>
+</thead>
 
-  <tbody>
+<tbody>
 
-    <tr *ngFor="let serie of series">
+<tr *ngFor="let serie of series">
 
-      <td>{{ serie.id }}</td>
-      <td>{{ serie.nome }}</td>
-      <td>{{ serie.segmentoId }}</td>
+<td>{{ serie.id }}</td>
+<td>{{ serie.nome }}</td>
 
-      <td>
-        <button (click)="editar(serie)">Editar</button>
-        <button (click)="excluir(serie.id)">Excluir</button>
-      </td>
+<td>
+{{ segmentos.find(s => s.id === serie.segmentoId)?.nome }}
+</td>
 
-    </tr>
+<td>
+<button (click)="editar(serie)">Editar</button>
+<button (click)="excluir(serie.id)">Excluir</button>
+</td>
 
-  </tbody>
+</tr>
+
+</tbody>
 </table>
 
 <div *ngIf="serieSelecionada">
@@ -38,8 +41,7 @@
 
 <select [(ngModel)]="serieSelecionada.segmentoId">
 
-<option *ngFor="let s of segmentos" [value]="s.id">
-
+<option *ngFor="let s of segmentos" [ngValue]="s.id">
 {{ s.nome }}
 
 </option>
@@ -53,9 +55,6 @@
 <div style="margin-top:30px">
 
 <button routerLink="/segmentos">⬅ Voltar</button>
-
-<button routerLink="/turmas">
-Avançar ➜
-</button>
+<button routerLink="/turmas">Avançar ➜</button>
 
 </div>

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SerieService, Serie } from '../../services/serie';
 import { SegmentoService, Segmento } from '../../services/segmento';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-series',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './series.html',
   styleUrls: ['./series.css']
 })
@@ -18,10 +19,12 @@ export class SeriesComponent implements OnInit {
 
   serieSelecionada?: Serie;
 
-  constructor(
-    private serieService: SerieService,
-    private segmentoService: SegmentoService
-  ) {}
+constructor(
+  private matriculaService: MatriculaService,
+  private alunoService: AlunoService,
+  private turmaService: TurmaService,
+  private serieService: SerieService
+) {}
 
   ngOnInit(): void {
     this.carregar();

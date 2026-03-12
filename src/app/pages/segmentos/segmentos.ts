@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SegmentoService, Segmento } from '../../services/segmento';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-segmentos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './segmentos.html',
   styleUrls: ['./segmentos.css']
 })

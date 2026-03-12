@@ -18,6 +18,7 @@ export class MatriculasComponent implements OnInit {
 matriculas: Matricula[] = [];
 alunos: Aluno[] = [];
 turmas: Turma[] = [];
+series: Serie[] = [];
 
 matriculaSelecionada?: Matricula;
 
@@ -32,6 +33,9 @@ ngOnInit(): void {
 this.carregar();
 this.carregarAlunos();
 this.carregarTurmas();
+this.serieService.getSeries().subscribe(data => {
+  this.series = data;
+});
 
 }
 
@@ -59,6 +63,7 @@ this.turmas = data;
 
 }
 
+
 novo(){
 
 this.matriculaSelecionada = {
@@ -79,6 +84,18 @@ this.matriculaService.criarMatricula(this.matriculaSelecionada)
 this.carregar();
 this.matriculaSelecionada = undefined;
 
+});
+
+}
+
+excluir(id:number){
+
+if(!confirm("Deseja excluir esta matrícula?"))
+return;
+
+this.matriculaService.excluirMatricula(id)
+.subscribe(()=>{
+this.carregar();
 });
 
 }

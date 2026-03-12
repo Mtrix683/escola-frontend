@@ -26,20 +26,18 @@
 
 <div *ngIf="segmentoSelecionado">
 
-  <h3>Editar Segmento</h3>
+<h3>Editar Segmento</h3>
 
-  <input [(ngModel)]="segmentoSelecionado.nome" placeholder="Nome">
+<input [(ngModel)]="segmentoSelecionado.nome" placeholder="Nome">
 
-  <button (click)="salvar()" class="btn">Salvar</button>
+<button (click)="salvar()">Salvar</button>
 
 </div>
 
 <div style="margin-top:30px">
 
-<button routerLink="/">⬅ Voltar</button>
-
 <button routerLink="/series">
-Avançar ➜
+Avançar →
 </button>
 
 </div>
